@@ -124,6 +124,7 @@ PRODUCT_PACKAGES += preinstalled-packages-atv-system.xml
 $(call soong_config_set,system_services,without_hal,vibrator)
 $(call soong_config_set,google_tv,using_tv_gki,true)
 $(call soong_config_set_bool,google_tv,is_tv_device,true)
+$(call soong_config_set,emoji_fonts,emoji_font_type,COLRv1)
 
 # TV IO Watchdog Daemon
 PRODUCT_PACKAGES += iowatchdogd
