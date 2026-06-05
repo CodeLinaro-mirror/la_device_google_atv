@@ -106,6 +106,9 @@ public abstract class BluetoothDeviceService
         public void onReceive(Context context, Intent intent) {
             final String action = intent.getAction();
             final BluetoothDevice device = getDeviceHelper(intent);
+            if (device == null) {
+                return;
+            }
             // The sequence of a typical connection is: acl connected, bonding, bonded, profile
             // connecting, profile connected.
             if (BluetoothDevice.ACTION_BOND_STATE_CHANGED.equals(action)) {
@@ -124,6 +127,9 @@ public abstract class BluetoothDeviceService
                 }
             } else {
                 switch (action) {
+                    case BluetoothAdapter.ACTION_CONNECTION_STATE_CHANGED:
+                        mHandler.post(() -> onDeviceUpdated(device));
+                        break;
                     case BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED:
                         int state = intent.getIntExtra(BluetoothProfile.EXTRA_STATE, -1);
                         mHandler.post(() -> onA2dpConnectionStateChanged(device, state));
@@ -808,6 +814,7 @@ public abstract class BluetoothDeviceService
         filter.addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED);
         filter.addAction(BluetoothDevice.ACTION_BOND_STATE_CHANGED);
         filter.addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED); // Headset connection
+        filter.addAction(BluetoothAdapter.ACTION_CONNECTION_STATE_CHANGED);
         registerReceiver(mBluetoothReceiver, filter);
         for (BluetoothDevice device : getDevices()) {
             if (device.isConnected()) {
