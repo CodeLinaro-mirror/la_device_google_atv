@@ -23,10 +23,10 @@ PRODUCT_RELEASE_CONFIG_MAPS += $(wildcard vendor/google_shared/tv/release/gms_ma
 $(call inherit-product, $(SRC_TARGET_DIR)/product/media_system.mk)
 
 $(call inherit-product-if-exists, frameworks/base/data/fonts/fonts.mk)
-$(call inherit-product-if-exists, external/google-fonts/dancing-script/fonts.mk)
-$(call inherit-product-if-exists, external/google-fonts/carrois-gothic-sc/fonts.mk)
-$(call inherit-product-if-exists, external/google-fonts/coming-soon/fonts.mk)
-$(call inherit-product-if-exists, external/google-fonts/cutive-mono/fonts.mk)
+$(call inherit-product-if-exists, external/gf-fonts/dancingscript/fonts.mk)
+$(call inherit-product-if-exists, external/gf-fonts/carroisgothicsc/fonts.mk)
+$(call inherit-product-if-exists, external/gf-fonts/comingsoon/fonts.mk)
+$(call inherit-product-if-exists, external/gf-fonts/cutivemono/fonts.mk)
 $(call inherit-product-if-exists, external/noto-fonts/fonts.mk)
 $(call inherit-product-if-exists, external/roboto-fonts/fonts.mk)
 $(call inherit-product-if-exists, external/hyphenation-patterns/patterns.mk)
@@ -61,7 +61,6 @@ PRODUCT_PACKAGES += \
     KeyChain \
     librs_jni \
     PacProcessor \
-    PrintSpooler \
     ProxyHandler \
     SharedStorageBackup \
     screenrecord \
@@ -119,5 +118,26 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PACKAGES += framework-audio_effects.xml
 
+# Allowlist for system packages included in atv_system.mk
+PRODUCT_PACKAGES += preinstalled-packages-atv-system.xml
+
 $(call soong_config_set,system_services,without_hal,vibrator)
 $(call soong_config_set,google_tv,using_tv_gki,true)
+$(call soong_config_set_bool,google_tv,is_tv_device,true)
+$(call soong_config_set,emoji_fonts,emoji_font_type,COLRv1)
+
+# TV IO Watchdog Daemon
+PRODUCT_PACKAGES += iowatchdogd
+
+# SELinux policies for IO Watchdog
+PRODUCT_PUBLIC_SEPOLICY_DIRS += packages/services/Car/cpp/watchdog/ioserver/sepolicy/public
+PRODUCT_PRIVATE_SEPOLICY_DIRS += packages/services/Car/cpp/watchdog/ioserver/sepolicy/private
+
+# Opt out optional system services
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.system_settings.service.odp_enabled=false \
+    ro.system_settings.service.adservices_enabled=false
+
+# FIXME: b/504488452. TV should re-enable this for better booting performance
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.system_settings.service.disable_parallelize_onbootphase=true

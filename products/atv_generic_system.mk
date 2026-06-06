@@ -40,7 +40,6 @@ PRODUCT_PACKAGES += \
 # System libraries commonly depended on by things on the system_ext or product partitions.
 # These lists will be pruned periodically.
 PRODUCT_PACKAGES += \
-    android.hardware.wifi \
     libaudio-resampler \
     libaudiohal \
     libdrm \
@@ -48,7 +47,8 @@ PRODUCT_PACKAGES += \
     liblz4 \
     libminui \
     libnl \
-    libprotobuf-cpp-full
+    libprotobuf-cpp-full \
+    libssl
 
 # These libraries are empty and have been combined into libhidlbase, but are still depended
 # on by things off /system.
