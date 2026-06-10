@@ -76,6 +76,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     ManagedProvisioning
 
+# PRODUCT_USE_LAZY_CAMERASERVER: Whether the product uses lazy cameraserver.
+# Defaults to false to allow lazy cameraserver to be set optionally.
+PRODUCT_USE_LAZY_CAMERASERVER ?= false
 
 # PRODUCT_SUPPORTS_CAMERA: Whether the product supports cameras at all
 # (built-in or external USB camera). When 'false', we drop cameraserver, which
@@ -86,6 +89,13 @@ PRODUCT_PACKAGES += \
 ifneq ($(PRODUCT_SUPPORTS_CAMERA),false)
     PRODUCT_PACKAGES += cameraserver
     PRODUCT_PACKAGES += CameraExtensionsProxy
+
+    # Enable lazy cameraserver to start cameraserver only when a USB camera is detected
+    ifeq ($(RELEASE_LAZY_CAMERASERVER),true)
+      ifeq ($(PRODUCT_USE_LAZY_CAMERASERVER),true)
+        TARGET_LAZY_CAMERASERVER := true
+      endif
+    endif
 else
     # When cameraserver is not included, we need to configure Camera API to not
     # connect to it.
@@ -141,3 +151,4 @@ PRODUCT_SYSTEM_PROPERTIES += \
 # FIXME: b/504488452. TV should re-enable this for better booting performance
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.system_settings.service.disable_parallelize_onbootphase=true
+
