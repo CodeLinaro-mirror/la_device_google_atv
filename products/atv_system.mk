@@ -66,6 +66,7 @@ PRODUCT_PACKAGES += \
     screenrecord \
     UserDictionaryProvider \
     VpnDialogs \
+    MtpService \
     com.android.media.tv.remoteprovider
 
 # Use TV PackageInstaller
