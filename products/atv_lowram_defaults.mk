@@ -53,7 +53,7 @@ TARGET_VNDK_USE_CORE_VARIANT := true
 
 # Use the low memory allocator outside of eng builds to save RSS.
 ifeq (,$(filter eng, $(TARGET_BUILD_VARIANT)))
-  MALLOC_SVELTE := true
+  MALLOC_LOW_MEMORY := true
 endif
 
 # Enable Madvising of the odex and vdex files to MADV_WILLNEED.
