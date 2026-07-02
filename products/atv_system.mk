@@ -148,8 +148,3 @@ PRODUCT_PRIVATE_SEPOLICY_DIRS += packages/services/Car/cpp/watchdog/ioserver/sep
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.system_settings.service.odp_enabled=false \
     ro.system_settings.service.adservices_enabled=false
-
-# FIXME: b/504488452. TV should re-enable this for better booting performance
-PRODUCT_SYSTEM_PROPERTIES += \
-    ro.system_settings.service.disable_parallelize_onbootphase=true
-
