@@ -156,10 +156,6 @@
     <!-- True if the device supports split screen as a form of multi-window. -->
     <bool name="config_supportsSplitScreenMultiWindow">false</bool>
 
-    <!-- True if the device supports multi-window. Android TV does not support
-         multi-window features. -->
-    <bool name="config_supportsMultiWindow">false</bool>
-
     <!-- True if the device supports system decorations on secondary displays. -->
     <bool name="config_supportsSystemDecorsOnSecondaryDisplays">false</bool>
 
