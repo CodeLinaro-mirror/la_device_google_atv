@@ -73,3 +73,24 @@ ifeq ($(RELEASE_LAZY_CAMERASERVER),true)
 PRODUCT_USE_LAZY_CAMERASERVER := true
 endif
 endif
+
+# Tune broadcast-receiver. Allow devices to override
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    persist.sys.activity_manager_native_boot.bcast_max_running_process_queues?=2 \
+    persist.sys.activity_manager_native_boot.bcast_max_running_active_broadcasts?=4 \
+    persist.sys.activity_manager_native_boot.bcast_max_core_running_blocking_broadcasts?=4 \
+    persist.sys.activity_manager_native_boot.bcast_max_core_running_non_blocking_broadcasts?=8 \
+    persist.sys.activity_manager_native_boot.bcast_max_pending_broadcasts?=64 \
+    persist.sys.activity_manager_native_boot.bcast_max_history_complete_size?=32 \
+    persist.sys.activity_manager_native_boot.bcast_max_history_summary_size?=64
+
+# Tune dex2oat for 4 cores devices. Allow devices to override
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    dalvik.vm.dex2oat-cpu-set?=3 \
+    dalvik.vm.dex2oat-threads?=1 \
+    dalvik.vm.boot-dex2oat-cpu-set?=0,1,2,3 \
+    dalvik.vm.boot-dex2oat-threads?=4 \
+    dalvik.vm.restore-dex2oat-cpu-set?=1,2,3 \
+    dalvik.vm.restore-dex2oat-threads?=3 \
+    dalvik.vm.background-dex2oat-cpu-set?=3 \
+    dalvik.vm.background-dex2oat-threads?=1
